@@ -41,7 +41,8 @@ resource "docker_container" "openclaw" {
     "OPENCLAW_GATEWAY_PASSWORD=${var.openclaw_gateway_password}",
     "GEMINI_API_KEY=${var.gemini_api_key}",
     "OPENCLAW_PRIMARY_MODEL=google/gemini-2.5-flash", #unused?
-    "OPENCLAW_MODEL=google/gemini-2.5-flash"
+    "OPENCLAW_MODEL=google/gemini-2.5-flash",
+    "TELEGRAM_BOT_TOKEN=${var.telegram_bot_token}"
   ]
 
   volumes {

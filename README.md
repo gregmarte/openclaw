@@ -40,3 +40,14 @@ CLEAN UP
 OBSERVED ISSUE: Error: Error waiting for container removal
 
 Also observed when re-applying. I can apply twice or destroy-apply.
+
+5) Adding Telegram bot.
+Create bot account via @BotFather. Add api key to terraform.tfvars. Restart OpenClaw.
+Human messages bot, and gets a pairing code and Telegram user id.
+write command in Chat: 
+ > openclaw pairing approve telegram PAIRING_CODE
+
+Verification:
+ Chat: 
+  > please send message "Hello World" to telegram user id: TELEGRAM_USER_ID
+  

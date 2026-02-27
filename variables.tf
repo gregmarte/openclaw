@@ -21,3 +21,9 @@ variable "openclaw_gateway_password" {
   type        = string
   sensitive   = true # This hides the value in your console logs
 }
+
+variable "telegram_bot_token" {
+  description = "The token from @BotFather for your Telegram bot"
+  type        = string
+  sensitive   = true
+}
