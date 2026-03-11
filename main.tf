@@ -10,8 +10,7 @@ terraform {
 provider "docker" {
   # For Windows/Mac, this is usually enough. 
   # For Linux, you might need: host = "unix:///var/run/docker.sock"
-  #host = "unix:///var/run/docker.sock"
-  host = "unix:///var/folders/z8/v94wh2_x6d5_ldbc2s87pkfc0000gn/T/podman/podman-machine-default-api.sock"
+  host = "unix:///Users/gmarte/.podman/podman.sock"
 }
 
 # Pull the OpenClaw image
@@ -29,6 +28,9 @@ resource "docker_volume" "openclaw_config" {
 resource "docker_container" "openclaw" {
   name  = "openclaw_gateway"
   image = docker_image.openclaw.image_id
+
+  # Boot up whenever the Podman machine restarts
+  restart = "always"
 
   ports {
     internal = 18789

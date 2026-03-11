@@ -50,4 +50,9 @@ write command in Chat:
 Verification:
  Chat: 
   > please send message "Hello World" to telegram user id: TELEGRAM_USER_ID
-  
+
+  RESTART and self notes
+  docker ps -a
+  docker start CONTAINER_ID
+  podman system connection default podman-machine-default-root
+  podman --connection podman-machine-default-root pull fourplayers/openclaw:latest
